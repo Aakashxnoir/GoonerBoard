@@ -1,84 +1,261 @@
 @import "tailwindcss";
 
+/* ═══════════════════════════════════════════════════════════
+   GOONERBOARD — Glassmorphic Dark Design System
+   Inspired by SKILL.md: Social/Community platform guidelines
+═══════════════════════════════════════════════════════════ */
+
 :root {
-  --background: #0a0a0a;
-  --foreground: #ededed;
+  /* Base surfaces */
+  --bg-base:        #0B0D14;
+  --bg-rail:        #070910;
+  --bg-sidebar:     rgba(15, 17, 28, 0.85);
+  --bg-surface:     rgba(255, 255, 255, 0.04);
+  --bg-surface-2:   rgba(255, 255, 255, 0.07);
+
+  /* Glass borders */
+  --border-glass:   rgba(255, 255, 255, 0.08);
+  --border-glass-2: rgba(255, 255, 255, 0.12);
+
+  /* Accent system — Purple/Violet */
+  --accent:         #7C3AED;
+  --accent-bright:  #A855F7;
+  --accent-dim:     rgba(124, 58, 237, 0.15);
+  --accent-glow:    rgba(168, 85, 247, 0.25);
+
+  /* Text hierarchy */
+  --text-primary:   #F2F3F7;
+  --text-secondary: #9B9DAA;
+  --text-muted:     #5B5D6B;
+
+  /* Status */
+  --status-online:  #23A55A;
+  --status-idle:    #F0B232;
+  --status-offline: #80848E;
+
+  /* Danger */
+  --danger:         #ED4245;
+
+  /* Z-index scale */
+  --z-rail:         10;
+  --z-sidebar:      20;
+  --z-topbar:       30;
+  --z-modal:        9999;
+
+  /* Typography */
+  --font-sans:      var(--font-sans);
+  --font-display:   var(--font-display);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-background: var(--bg-base);
+  --color-foreground: var(--text-primary);
   --font-sans: var(--font-sans);
   --font-mono: var(--font-sans);
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  overflow: hidden;
+/* ── Base reset ──────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
 }
 
-/* React Flow custom dark adjustments */
+body {
+  background: var(--bg-base);
+  color: var(--text-primary);
+  overflow: hidden;
+  font-family: var(--font-sans), 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Glass utilities ─────────────────────────────────────── */
+.glass {
+  background: var(--bg-surface);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-glass);
+}
+
+.glass-heavy {
+  background: rgba(15, 17, 28, 0.85);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--border-glass-2);
+}
+
+.glass-border {
+  border: 1px solid var(--border-glass);
+}
+
+/* ── Custom Scrollbars ───────────────────────────────────── */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,0.08) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 9999px;
+  transition: background 0.2s ease;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-bright);
+}
+
+.custom-scrollbar::-webkit-scrollbar { width: 3px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.08);
+  border-radius: 9999px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-bright);
+}
+
+/* ── Animations ──────────────────────────────────────────── */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 8px var(--accent-glow); }
+  50%       { box-shadow: 0 0 20px var(--accent-glow), 0 0 40px rgba(168,85,247,0.1); }
+}
+
+@keyframes slide-in-left {
+  from { transform: translateX(-12px); opacity: 0; }
+  to   { transform: translateX(0);      opacity: 1; }
+}
+
+@keyframes slide-in-right {
+  from { transform: translateX(12px); opacity: 0; }
+  to   { transform: translateX(0);     opacity: 1; }
+}
+
+@keyframes fade-up {
+  from { transform: translateY(8px); opacity: 0; }
+  to   { transform: translateY(0);   opacity: 1; }
+}
+
+@keyframes blink-dot {
+  0%, 80%, 100% { opacity: 0.2; transform: scale(0.8); }
+  40%           { opacity: 1;   transform: scale(1); }
+}
+
+@keyframes mesh-drift {
+  0%   { transform: translate(0, 0) rotate(0deg); }
+  33%  { transform: translate(30px, -20px) rotate(120deg); }
+  66%  { transform: translate(-20px, 30px) rotate(240deg); }
+  100% { transform: translate(0, 0) rotate(360deg); }
+}
+
+@keyframes dash {
+  from { stroke-dashoffset: 12; }
+  to   { stroke-dashoffset: 0; }
+}
+
+/* ── Typing indicator dots ───────────────────────────────── */
+.typing-dot {
+  animation: blink-dot 1.4s ease-in-out infinite;
+}
+.typing-dot:nth-child(1) { animation-delay: 0s; }
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+/* ── React Flow overrides ────────────────────────────────── */
+.react-flow__node {
+  transition: filter 0.15s ease;
+}
+.react-flow__node:hover {
+  filter: brightness(1.05);
+}
+
+.react-flow__handle {
+  transition: transform 0.15s ease, box-shadow 0.15s ease !important;
+}
+.react-flow__handle:hover {
+  transform: scale(1.3) !important;
+  box-shadow: 0 0 8px var(--accent-glow) !important;
+}
+
+.react-flow__connection-path {
+  stroke: var(--accent-bright) !important;
+  stroke-width: 2px !important;
+  stroke-dasharray: 6 4;
+  animation: dash 1s linear infinite;
+}
+
+.react-flow__edge-path {
+  stroke: var(--accent-bright) !important;
+  stroke-width: 1.5px !important;
+  stroke-dasharray: 6 4;
+  animation: dash 1.2s linear infinite;
+}
+
+.react-flow__edge.selected .react-flow__edge-path {
+  stroke: var(--accent) !important;
+  stroke-width: 2px !important;
+  filter: drop-shadow(0 0 6px var(--accent-glow));
+}
+
+.react-flow__minimap {
+  background: rgba(11, 13, 20, 0.9) !important;
+  border: 1px solid var(--border-glass-2) !important;
+  border-radius: 12px !important;
+  backdrop-filter: blur(12px) !important;
+  overflow: hidden !important;
+}
+
+.react-flow__minimap-mask {
+  fill: rgba(7, 9, 16, 0.7) !important;
+}
+
+.react-flow__controls {
+  background: rgba(15, 17, 28, 0.9) !important;
+  border: 1px solid var(--border-glass) !important;
+  border-radius: 12px !important;
+  overflow: hidden !important;
+  backdrop-filter: blur(12px) !important;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.4) !important;
+}
+
 .react-flow__controls-button {
-  background: #0a0a0a !important;
-  border-bottom: 1px solid #262626 !important;
-  color: #a3a3a3 !important;
+  background: transparent !important;
+  border-bottom: 1px solid var(--border-glass) !important;
+  color: var(--text-secondary) !important;
   fill: currentColor !important;
-  transition: all 0.2s ease !important;
+  transition: all 0.15s ease !important;
   cursor: pointer !important;
+  width: 32px !important;
+  height: 32px !important;
 }
 
 .react-flow__controls-button:hover {
-  background: #262626 !important;
-  color: #00ff66 !important;
+  background: var(--accent-dim) !important;
+  color: var(--accent-bright) !important;
 }
 
 .react-flow__controls-button:last-child {
   border-bottom: none !important;
 }
 
-.react-flow__minimap-mask {
-  fill: rgba(10, 10, 10, 0.7) !important;
+.react-flow__background {
+  background-color: var(--bg-base) !important;
 }
 
-/* Sleek custom scrollbars */
-.custom-scrollbar::-webkit-scrollbar {
-  width: 4px;
-  height: 4px;
+/* ── Message feed animations ─────────────────────────────── */
+.msg-enter {
+  animation: fade-up 0.2s ease-out forwards;
 }
 
-.custom-scrollbar::-webkit-scrollbar-track {
-  background: #0a0a0a;
-  border-radius: 4px;
+/* ── Selection color ─────────────────────────────────────── */
+::selection {
+  background: rgba(168, 85, 247, 0.3);
+  color: #fff;
 }
-
-.custom-scrollbar::-webkit-scrollbar-thumb {
-  background: #262626;
-  border-radius: 4px;
-}
-
-.custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: #00ff66;
-}
-
-/* Smooth nodes dragging and connection edge animations */
-.react-flow__connection-path {
-  stroke: #00ff66 !important;
-  stroke-width: 2px !important;
-  stroke-dasharray: 5 5;
-  animation: dash 1s linear infinite;
-}
-
-@keyframes dash {
-  from {
-    stroke-dashoffset: 10;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-.react-flow__edge-path {
-  animation: dash 1s linear infinite;
-}
-

@@ -97,9 +97,22 @@ export const NexusDocNode: React.FC<NodeProps<CustomNode>> = ({ id, data, select
           </div>
           <button
             onClick={handleOpenEditor}
-            className="w-full py-2 bg-neutral-950 hover:bg-[#00ff66] text-[#00ff66] hover:text-black border border-neutral-900 hover:border-[#00ff66] text-xs font-bold uppercase transition-all duration-150 cursor-pointer rounded-none flex items-center justify-center gap-1.5"
+            className="w-full py-2.5 text-sm font-semibold rounded-xl transition-all duration-200 cursor-pointer flex items-center justify-center gap-1.5"
+            style={{
+              background: "rgba(168,85,247,0.12)",
+              border:     "1px solid rgba(168,85,247,0.25)",
+              color:      "#A855F7",
+            }}
+            onMouseEnter={(e) => {
+              (e.currentTarget as HTMLElement).style.background = "rgba(168,85,247,0.22)";
+              (e.currentTarget as HTMLElement).style.borderColor = "rgba(168,85,247,0.45)";
+            }}
+            onMouseLeave={(e) => {
+              (e.currentTarget as HTMLElement).style.background = "rgba(168,85,247,0.12)";
+              (e.currentTarget as HTMLElement).style.borderColor = "rgba(168,85,247,0.25)";
+            }}
           >
-            <Edit3 size={12} />
+            <Edit3 size={13} />
             Edit Document
           </button>
         </div>
@@ -107,80 +120,108 @@ export const NexusDocNode: React.FC<NodeProps<CustomNode>> = ({ id, data, select
 
       {/* Brutalist Editor Modal */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-[9999] bg-black/85 flex items-center justify-center p-4 font-mono select-none">
-          <div className="w-full max-w-4xl bg-[#000000] border-2 border-[#00ff66] shadow-[0_0_30px_rgba(0,255,102,0.15)] flex flex-col h-[80vh] rounded-none">
+        <div
+          className="fixed inset-0 z-[9999] flex items-center justify-center p-6"
+          style={{ background: "rgba(7,9,16,0.85)", backdropFilter: "blur(20px)" }}
+        >
+          <div
+            className="w-full max-w-4xl flex flex-col h-[82vh] rounded-2xl overflow-hidden"
+            style={{
+              background:     "rgba(15,17,28,0.97)",
+              backdropFilter: "blur(24px)",
+              border:         "1px solid rgba(255,255,255,0.1)",
+              boxShadow:      "0 32px 80px rgba(0,0,0,0.6), 0 0 40px rgba(168,85,247,0.08)",
+            }}
+          >
             {/* Modal Header */}
-            <div className="h-14 border-b border-neutral-900 bg-[#0a0a0a] px-6 flex items-center justify-between rounded-none">
-              <div className="flex items-center gap-3 flex-1 mr-4">
-                <Notebook size={16} className="text-[#00ff66]" />
+            <div
+              className="h-14 px-5 flex items-center justify-between shrink-0"
+              style={{ borderBottom: "1px solid rgba(255,255,255,0.07)", background: "rgba(255,255,255,0.03)" }}
+            >
+              <div className="flex items-center gap-3 flex-1 mr-4 min-w-0">
+                <Notebook size={15} style={{ color: "#A855F7", flexShrink: 0 }} />
                 <input
                   type="text"
                   value={modalTitle}
                   onChange={(e) => setModalTitle(e.target.value)}
-                  className="bg-transparent border-none text-sm font-black text-white uppercase tracking-wider focus:outline-none focus:ring-1 focus:ring-[#00ff66]/40 px-2.5 py-1 w-full rounded-none"
-                  placeholder="Rename Document..."
+                  className="bg-transparent border-none text-sm font-semibold text-white focus:outline-none w-full"
+                  style={{ fontFamily: "var(--font-display)" }}
+                  placeholder="Rename Document…"
                 />
               </div>
               <button
                 onClick={() => setIsModalOpen(false)}
-                className="p-1 text-neutral-500 hover:text-[#ff0033] hover:bg-neutral-900 transition-all rounded-none cursor-pointer"
+                className="p-2 rounded-xl transition-all cursor-pointer shrink-0"
+                style={{ color: "var(--text-muted)" }}
+                aria-label="Close editor"
+                onMouseEnter={(e) => {
+                  (e.currentTarget as HTMLElement).style.background = "rgba(237,66,69,0.15)";
+                  (e.currentTarget as HTMLElement).style.color = "#F87171";
+                }}
+                onMouseLeave={(e) => {
+                  (e.currentTarget as HTMLElement).style.background = "transparent";
+                  (e.currentTarget as HTMLElement).style.color = "var(--text-muted)";
+                }}
               >
-                <X size={16} />
+                <X size={15} />
               </button>
             </div>
 
-            {/* Rich Text Toolbar */}
-            <div className="px-4 py-2 bg-neutral-950 border-b border-neutral-900 flex flex-wrap gap-1 items-center select-none rounded-none">
-              <button
-                onClick={() => formatText("bold")}
-                className="p-2 text-neutral-400 hover:text-white hover:bg-neutral-900 border border-transparent hover:border-neutral-800 rounded-none transition-all cursor-pointer"
-                title="Bold"
-              >
-                <Bold size={13} />
-              </button>
-              <button
-                onClick={() => formatText("italic")}
-                className="p-2 text-neutral-400 hover:text-white hover:bg-neutral-900 border border-transparent hover:border-neutral-800 rounded-none transition-all cursor-pointer"
-                title="Italic"
-              >
-                <Italic size={13} />
-              </button>
-              <button
-                onClick={() => formatText("underline")}
-                className="p-2 text-neutral-400 hover:text-white hover:bg-neutral-900 border border-transparent hover:border-neutral-800 rounded-none transition-all cursor-pointer"
-                title="Underline"
-              >
-                <Underline size={13} />
-              </button>
-              <div className="w-[1px] h-6 bg-neutral-900 mx-1.5" />
-              <button
-                onClick={() => formatText("insertUnorderedList")}
-                className="p-2 text-neutral-400 hover:text-white hover:bg-neutral-900 border border-transparent hover:border-neutral-800 rounded-none transition-all cursor-pointer"
-                title="Bullet List"
-              >
-                <List size={13} />
-              </button>
-              <button
-                onClick={() => formatText("formatBlock", "<h1>")}
-                className="p-2 text-neutral-400 hover:text-white hover:bg-neutral-900 border border-transparent hover:border-neutral-800 rounded-none transition-all cursor-pointer text-[10px] font-bold"
-                title="Heading 1"
-              >
-                <Heading1 size={13} />
-              </button>
-              <button
-                onClick={() => formatText("formatBlock", "<h2>")}
-                className="p-2 text-neutral-400 hover:text-white hover:bg-neutral-900 border border-transparent hover:border-neutral-800 rounded-none transition-all cursor-pointer text-[10px] font-bold"
-                title="Heading 2"
-              >
-                <Heading2 size={13} />
-              </button>
-              <button
-                onClick={() => formatText("formatBlock", "<p>")}
-                className="p-2 text-neutral-400 hover:text-white hover:bg-neutral-900 border border-transparent hover:border-neutral-800 rounded-none transition-all cursor-pointer text-[9px] font-bold uppercase tracking-widest"
-                title="Paragraph"
-              >
-                P
-              </button>
+            {/* Toolbar */}
+            <div
+              className="px-4 py-2 flex flex-wrap gap-1 items-center shrink-0"
+              style={{ borderBottom: "1px solid rgba(255,255,255,0.07)", background: "rgba(255,255,255,0.02)" }}
+            >
+              {[
+                { cmd: "bold",                  Icon: Bold,      label: "Bold" },
+                { cmd: "italic",                Icon: Italic,    label: "Italic" },
+                { cmd: "underline",             Icon: Underline, label: "Underline" },
+              ].map(({ cmd, Icon, label }) => (
+                <button
+                  key={cmd}
+                  onClick={() => formatText(cmd)}
+                  className="p-2 rounded-lg transition-all cursor-pointer"
+                  style={{ color: "var(--text-secondary)" }}
+                  title={label}
+                  aria-label={label}
+                  onMouseEnter={(e) => {
+                    (e.currentTarget as HTMLElement).style.background = "rgba(168,85,247,0.12)";
+                    (e.currentTarget as HTMLElement).style.color = "#A855F7";
+                  }}
+                  onMouseLeave={(e) => {
+                    (e.currentTarget as HTMLElement).style.background = "transparent";
+                    (e.currentTarget as HTMLElement).style.color = "var(--text-secondary)";
+                  }}
+                >
+                  <Icon size={13} />
+                </button>
+              ))}
+              <div className="w-px h-5 mx-1" style={{ background: "rgba(255,255,255,0.08)" }} />
+              {[
+                { cmd: "insertUnorderedList", Icon: List,      label: "Bullet list" },
+                { cmd: "formatBlock",         val: "<h1>",     Icon: Heading1, label: "Heading 1" },
+                { cmd: "formatBlock",         val: "<h2>",     Icon: Heading2, label: "Heading 2" },
+                { cmd: "formatBlock",         val: "<p>",      Icon: null,     label: "Paragraph", txt: "P" },
+              ].map(({ cmd, val, Icon, label, txt }) => (
+                <button
+                  key={label}
+                  onClick={() => formatText(cmd, val)}
+                  className="p-2 rounded-lg transition-all cursor-pointer text-[10px] font-bold"
+                  style={{ color: "var(--text-secondary)" }}
+                  title={label}
+                  aria-label={label}
+                  onMouseEnter={(e) => {
+                    (e.currentTarget as HTMLElement).style.background = "rgba(168,85,247,0.12)";
+                    (e.currentTarget as HTMLElement).style.color = "#A855F7";
+                  }}
+                  onMouseLeave={(e) => {
+                    (e.currentTarget as HTMLElement).style.background = "transparent";
+                    (e.currentTarget as HTMLElement).style.color = "var(--text-secondary)";
+                  }}
+                >
+                  {Icon ? <Icon size={13} /> : txt}
+                </button>
+              ))}
             </div>
 
             {/* Editable Content Workspace */}
@@ -195,17 +236,26 @@ export const NexusDocNode: React.FC<NodeProps<CustomNode>> = ({ id, data, select
               />
             </div>
 
-            {/* Modal Footer / Stats */}
-            <div className="h-12 border-t border-neutral-900 bg-neutral-950 px-6 flex items-center justify-between text-[10px] text-neutral-500 font-bold rounded-none">
-              <div className="flex gap-4">
-                <span>WORDS: {editorWordCount}</span>
-                <span>CHARACTERS: {editorCharCount}</span>
+            {/* Save / Footer */}
+            <div
+              className="h-12 px-5 flex items-center justify-between shrink-0"
+              style={{ borderTop: "1px solid rgba(255,255,255,0.07)", background: "rgba(255,255,255,0.02)" }}
+            >
+              <div className="flex gap-4 text-[10px]" style={{ color: "var(--text-muted)" }}>
+                <span>Words: {editorWordCount}</span>
+                <span>Chars: {editorCharCount}</span>
               </div>
               <button
                 onClick={handleSaveDocument}
-                className="px-5 py-2 bg-[#00ff66] hover:bg-[#00ff66]/90 text-black border border-[#00ff66] font-black uppercase text-[10px] transition-all cursor-pointer rounded-none flex items-center gap-1.5"
+                className="px-5 py-2 rounded-xl font-bold text-sm text-white transition-all cursor-pointer flex items-center gap-2"
+                style={{
+                  background: "linear-gradient(135deg, #7C3AED, #A855F7)",
+                  boxShadow:  "0 0 20px rgba(168,85,247,0.3)",
+                }}
+                onMouseEnter={(e) => (e.currentTarget as HTMLElement).style.transform = "translateY(-1px)"}
+                onMouseLeave={(e) => (e.currentTarget as HTMLElement).style.transform = "translateY(0)"}
               >
-                <Check size={12} />
+                <Check size={13} />
                 Save & Close
               </button>
             </div>

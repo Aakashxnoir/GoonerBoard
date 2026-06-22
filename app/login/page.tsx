@@ -1,144 +1,239 @@
 "use client";
 
 import React, { useState } from "react";
-import { useRouter } from "next/navigation";
 import { useGoonStore } from "@/store/nexusStore";
-import { ShieldAlert, Terminal } from "lucide-react";
+import { ShieldAlert, Zap } from "lucide-react";
 
 export default function LoginPage() {
-  const router = useRouter();
   const [username, setUsername] = useState("");
-  const [email, setEmail] = useState("");
-  const [accent, setAccent] = useState<"red" | "green">("green");
+  const [accent, setAccent] = useState<"purple" | "blue" | "green" | "red">("purple");
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
   const setCurrentUser = useGoonStore((state) => state.setCurrentUser);
+
+  const accentColors = {
+    purple: { hex: "#A855F7", dim: "rgba(168,85,247,0.15)", label: "Violet" },
+    blue:   { hex: "#3B82F6", dim: "rgba(59,130,246,0.15)",  label: "Sapphire" },
+    green:  { hex: "#22C55E", dim: "rgba(34,197,94,0.15)",   label: "Emerald" },
+    red:    { hex: "#EF4444", dim: "rgba(239,68,68,0.15)",   label: "Crimson" },
+  };
+
+  const color = accentColors[accent].hex;
+  const dim   = accentColors[accent].dim;
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
     if (!username.trim()) {
-      setError("ERROR: USERNAME REQUIRED.");
+      setError("Please enter a username to continue.");
       return;
     }
     setError("");
-
-    setCurrentUser({
-      username: username.trim(),
-      color: accent === "green" ? "#00ff66" : "#ff0033",
-    });
-
-    router.push("/app/rizz-hq");
+    setLoading(true);
+    setCurrentUser({ username: username.trim(), color });
+    // Use window.location for guaranteed navigation (avoids async router.push issues)
+    setTimeout(() => {
+      window.location.href = "/app/rizz-hq";
+    }, 300);
   };
 
-  const borderClass = accent === "green" ? "border-[#00ff66]" : "border-[#ff0033]";
-  const textClass = accent === "green" ? "text-[#00ff66]" : "text-[#ff0033]";
-  const bgClass = accent === "green" ? "bg-[#00ff66]/10" : "bg-[#ff0033]/10";
-  const hoverBtnClass = accent === "green" 
-    ? "hover:bg-[#00ff66] hover:text-black focus:border-[#00ff66]" 
-    : "hover:bg-[#ff0033] hover:text-black focus:border-[#ff0033]";
-
   return (
-    <main className="min-h-screen w-screen bg-[#000000] text-neutral-100 flex flex-col items-center justify-center p-4 font-mono select-none">
-      <div className={`w-full max-w-md border-2 ${borderClass} bg-black p-8 shadow-2xl relative`}>
-        {/* Neon scanline accent bar */}
-        <div className={`absolute top-0 left-0 w-full h-[3px] ${accent === "green" ? "bg-[#00ff66]" : "bg-[#ff0033]"}`} />
-        
-        {/* Terminal Header */}
-        <div className="flex items-center justify-between mb-8 pb-4 border-b border-neutral-800">
-          <div className="flex items-center gap-2">
-            <Terminal size={18} className={textClass} />
-            <span className="font-black tracking-widest text-sm uppercase">GoonBoard // Sign In</span>
-          </div>
-          <span className="text-[10px] text-neutral-500 font-bold uppercase">v2.4.1</span>
-        </div>
+    <main className="min-h-screen w-screen flex items-center justify-center p-4 relative overflow-hidden"
+      style={{ background: "var(--bg-base)" }}>
 
-        <h1 className="text-2xl font-black tracking-tighter mb-2 uppercase flex items-center gap-2">
-          <span>Authorize</span>
-          <span className={textClass}>Access</span>
-        </h1>
-        <p className="text-xs text-neutral-500 mb-6 uppercase tracking-wider">
-          Enter credentials to connect to the spatial network.
-        </p>
+      {/* ── Animated mesh background ── */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+        <div
+          className="absolute w-[600px] h-[600px] rounded-full opacity-[0.07]"
+          style={{
+            background: `radial-gradient(circle, ${color} 0%, transparent 70%)`,
+            top: "-10%", left: "-10%",
+            animation: "mesh-drift 18s ease-in-out infinite",
+          }}
+        />
+        <div
+          className="absolute w-[500px] h-[500px] rounded-full opacity-[0.05]"
+          style={{
+            background: "radial-gradient(circle, #3B82F6 0%, transparent 70%)",
+            bottom: "-10%", right: "-10%",
+            animation: "mesh-drift 24s ease-in-out infinite reverse",
+          }}
+        />
+        <div
+          className="absolute w-[300px] h-[300px] rounded-full opacity-[0.04]"
+          style={{
+            background: `radial-gradient(circle, ${color} 0%, transparent 70%)`,
+            top: "50%", left: "60%",
+            animation: "mesh-drift 30s ease-in-out infinite",
+          }}
+        />
+        {/* Grid overlay */}
+        <div
+          className="absolute inset-0 opacity-[0.025]"
+          style={{
+            backgroundImage: "linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px)",
+            backgroundSize: "40px 40px",
+          }}
+        />
+      </div>
 
-        {error && (
-          <div className={`mb-6 p-3 border ${accent === "green" ? "border-[#00ff66]/40 text-[#00ff66]" : "border-[#ff0033]/40 text-[#ff0033]"} ${bgClass} text-xs flex items-center gap-2 rounded-none`}>
-            <ShieldAlert size={14} className="shrink-0" />
-            <span>{error}</span>
-          </div>
-        )}
+      {/* ── Glass card ── */}
+      <div
+        className="relative w-full max-w-md rounded-2xl overflow-hidden"
+        style={{
+          background: "rgba(15, 17, 28, 0.85)",
+          backdropFilter: "blur(24px)",
+          WebkitBackdropFilter: "blur(24px)",
+          border: "1px solid rgba(255,255,255,0.10)",
+          boxShadow: `0 32px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.04), inset 0 1px 0 rgba(255,255,255,0.08)`,
+        }}
+      >
+        {/* Top accent bar */}
+        <div
+          className="h-[3px] w-full transition-all duration-500"
+          style={{ background: `linear-gradient(90deg, ${color}, transparent)` }}
+        />
 
-        <form onSubmit={handleLogin} className="flex flex-col gap-5">
-          <div className="flex flex-col gap-2">
-            <label className="text-[10px] uppercase font-bold text-neutral-400 tracking-wider">
-              Network Handle (Username)
-            </label>
-            <input
-              type="text"
-              value={username}
-              onChange={(e) => setUsername(e.target.value)}
-              className="bg-neutral-950 border border-neutral-800 rounded-none px-4 py-3 text-sm text-neutral-100 placeholder-neutral-700 focus:outline-none focus:border-purple-500 transition-colors uppercase"
-              placeholder="e.g. SIGMA_USER"
-              autoFocus
-            />
-          </div>
-
-          <div className="flex flex-col gap-2">
-            <label className="text-[10px] uppercase font-bold text-neutral-400 tracking-wider">
-              Email Node Address
-            </label>
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="bg-neutral-950 border border-neutral-800 rounded-none px-4 py-3 text-sm text-neutral-100 placeholder-neutral-700 focus:outline-none focus:border-purple-500 transition-colors"
-              placeholder="user@network.net"
-            />
-          </div>
-
-          {/* Accent Color Picker */}
-          <div className="flex flex-col gap-2 mb-2">
-            <label className="text-[10px] uppercase font-bold text-neutral-400 tracking-wider">
-              Terminal Accent Profile
-            </label>
-            <div className="grid grid-cols-2 gap-3">
-              <button
-                type="button"
-                onClick={() => setAccent("green")}
-                className={`py-2 px-3 border text-xs font-bold transition-all rounded-none uppercase flex items-center justify-center gap-2 cursor-pointer ${
-                  accent === "green"
-                    ? "border-[#00ff66] bg-[#00ff66]/10 text-[#00ff66]"
-                    : "border-neutral-800 text-neutral-500 hover:border-neutral-700"
-                }`}
-              >
-                <div className="w-2.5 h-2.5 bg-[#00ff66] shrink-0" />
-                Toxic Green
-              </button>
-              <button
-                type="button"
-                onClick={() => setAccent("red")}
-                className={`py-2 px-3 border text-xs font-bold transition-all rounded-none uppercase flex items-center justify-center gap-2 cursor-pointer ${
-                  accent === "red"
-                    ? "border-[#ff0033] bg-[#ff0033]/10 text-[#ff0033]"
-                    : "border-neutral-800 text-neutral-500 hover:border-neutral-700"
-                }`}
-              >
-                <div className="w-2.5 h-2.5 bg-[#ff0033] shrink-0" />
-                Neon Red
-              </button>
+        <div className="p-8">
+          {/* Logo / Brand */}
+          <div className="flex items-center gap-3 mb-8">
+            <div
+              className="w-10 h-10 rounded-xl flex items-center justify-center text-white shrink-0"
+              style={{ background: `linear-gradient(135deg, ${color}, ${color}99)`, boxShadow: `0 0 20px ${color}40` }}
+            >
+              <Zap size={18} fill="currentColor" />
+            </div>
+            <div>
+              <h1 className="text-base font-bold text-white leading-none" style={{ fontFamily: "var(--font-display)" }}>
+                GoonerBoard
+              </h1>
+              <p className="text-xs mt-0.5" style={{ color: "var(--text-muted)" }}>
+                Your spatial workspace
+              </p>
             </div>
           </div>
 
-          <button
-            type="submit"
-            className={`w-full py-3.5 border-2 ${borderClass} bg-transparent text-sm font-bold uppercase transition-all duration-150 cursor-pointer rounded-none flex items-center justify-center gap-2 ${hoverBtnClass}`}
-          >
-            Authorize Connection
-          </button>
-        </form>
-      </div>
+          <h2 className="text-2xl font-bold text-white mb-1" style={{ fontFamily: "var(--font-display)" }}>
+            Welcome back
+          </h2>
+          <p className="text-sm mb-6" style={{ color: "var(--text-secondary)" }}>
+            Enter your handle to connect to the network.
+          </p>
 
-      <div className="mt-8 text-[9px] text-neutral-600 tracking-widest uppercase">
-        SECURE TERMINAL // UNAUTHORIZED SHUNTING PROHIBITED
+          {/* Error alert */}
+          {error && (
+            <div
+              className="mb-5 p-3 rounded-xl flex items-center gap-2.5 text-sm"
+              style={{ background: "rgba(237,66,69,0.12)", border: "1px solid rgba(237,66,69,0.25)", color: "#F87171" }}
+              role="alert"
+              aria-live="polite"
+            >
+              <ShieldAlert size={15} className="shrink-0" />
+              <span>{error}</span>
+            </div>
+          )}
+
+          <form onSubmit={handleLogin} className="flex flex-col gap-5">
+            {/* Username */}
+            <div className="flex flex-col gap-2">
+              <label
+                htmlFor="username"
+                className="text-xs font-semibold uppercase tracking-widest"
+                style={{ color: "var(--text-secondary)" }}
+              >
+                Username <span className="text-red-400">*</span>
+              </label>
+              <input
+                id="username"
+                type="text"
+                value={username}
+                onChange={(e) => { setUsername(e.target.value); setError(""); }}
+                className="w-full px-4 py-3 rounded-xl text-sm text-white placeholder-[var(--text-muted)] focus:outline-none transition-all duration-200"
+                style={{
+                  background: "rgba(255,255,255,0.05)",
+                  border: `1px solid ${error ? "rgba(239,68,68,0.4)" : "rgba(255,255,255,0.08)"}`,
+                  boxShadow: username ? `0 0 0 2px ${color}30` : "none",
+                }}
+                placeholder="e.g. sigma_user"
+                autoFocus
+                autoComplete="username"
+              />
+            </div>
+
+            {/* Accent color picker */}
+            <div className="flex flex-col gap-2">
+              <label className="text-xs font-semibold uppercase tracking-widest" style={{ color: "var(--text-secondary)" }}>
+                Accent colour
+              </label>
+              <div className="grid grid-cols-4 gap-2">
+                {(Object.keys(accentColors) as (keyof typeof accentColors)[]).map((key) => {
+                  const c = accentColors[key];
+                  const isActive = accent === key;
+                  return (
+                    <button
+                      key={key}
+                      type="button"
+                      id={`accent-${key}`}
+                      onClick={() => setAccent(key)}
+                      className="flex flex-col items-center gap-1.5 py-2.5 px-2 rounded-xl text-xs font-semibold transition-all duration-200 cursor-pointer"
+                      style={{
+                        background: isActive ? c.dim : "rgba(255,255,255,0.04)",
+                        border: `1px solid ${isActive ? c.hex + "60" : "rgba(255,255,255,0.06)"}`,
+                        color: isActive ? c.hex : "var(--text-muted)",
+                        boxShadow: isActive ? `0 0 12px ${c.hex}20` : "none",
+                      }}
+                      aria-pressed={isActive}
+                      aria-label={`${c.label} accent`}
+                    >
+                      <div className="w-4 h-4 rounded-full" style={{ background: c.hex }} />
+                      {c.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Submit */}
+            <button
+              id="login-submit"
+              type="submit"
+              disabled={loading}
+              className="w-full py-3.5 rounded-xl font-bold text-sm text-white transition-all duration-200 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+              style={{
+                background: loading
+                  ? `${color}80`
+                  : `linear-gradient(135deg, ${color}, ${color}cc)`,
+                boxShadow: loading ? "none" : `0 0 24px ${color}40, 0 4px 12px rgba(0,0,0,0.3)`,
+              }}
+              onMouseEnter={(e) => {
+                if (!loading) (e.currentTarget as HTMLElement).style.transform = "translateY(-1px)";
+              }}
+              onMouseLeave={(e) => {
+                (e.currentTarget as HTMLElement).style.transform = "translateY(0)";
+              }}
+            >
+              {loading ? (
+                <span className="flex items-center justify-center gap-2">
+                  <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                  Connecting…
+                </span>
+              ) : (
+                "Connect to workspace →"
+              )}
+            </button>
+          </form>
+        </div>
+
+        {/* Footer */}
+        <div
+          className="px-8 pb-6 text-center text-xs"
+          style={{ color: "var(--text-muted)" }}
+        >
+          By connecting you agree to our{" "}
+          <span className="cursor-pointer hover:text-white transition-colors" style={{ color: color }}>
+            Terms of Service
+          </span>
+        </div>
       </div>
     </main>
   );

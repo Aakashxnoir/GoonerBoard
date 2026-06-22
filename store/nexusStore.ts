@@ -43,6 +43,8 @@ interface GoonState {
   currentUser: { username: string; color: string } | null;
   setCurrentUser: (user: { username: string; color: string } | null) => void;
   addMessage: (channelId: string, user: string, text: string, color: string) => void;
+  updateServer: (serverId: string, updates: Partial<Server>) => void;
+  updateCurrentUser: (updates: Partial<{ username: string; color: string }>) => void;
 }
 
 export const useGoonStore = create<GoonState>()(
@@ -172,6 +174,20 @@ export const useGoonStore = create<GoonState>()(
             },
           };
         }),
+
+      updateServer: (serverId, updates) =>
+        set((state) => ({
+          servers: state.servers.map((s) =>
+            s.id === serverId ? { ...s, ...updates } : s
+          ),
+        })),
+
+      updateCurrentUser: (updates) =>
+        set((state) => ({
+          currentUser: state.currentUser
+            ? { ...state.currentUser, ...updates }
+            : null,
+        })),
     }),
     {
       name: "goonboard-store",

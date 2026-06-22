@@ -27,7 +27,7 @@ export interface CanvasNodeData extends Record<string, unknown> {
 }
 
 export type CustomNode = Node<CanvasNodeData> & {
-  type: "textNode" | "todoNode" | "tableNode" | "socialLinkNode" | "docNode";
+  type: "textNode" | "todoNode" | "tableNode" | "socialLinkNode" | "docNode" | "imageNode";
 };
 
 export interface TodoItem {
@@ -173,6 +173,13 @@ export const useCanvasStore = create<CanvasState>()(
               title: "Untitled Document",
               content: "<h1>Start typing here...</h1><p>Use the toolbar above to format your text. This document is fully editable and persists automatically.</p>",
               lastSaved: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+            };
+            break;
+          case "imageNode":
+            initialData = {
+              title: "Image Frame",
+              url: "",
+              description: "",
             };
             break;
         }
