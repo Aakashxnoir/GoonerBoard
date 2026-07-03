@@ -2,7 +2,8 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import { useGoonStore } from "@/store/nexusStore";
-import { X, Upload, User, Settings, ShieldAlert, Smile, Image as ImageIcon } from "lucide-react";
+import { RolesModal } from "@/components/modals/RolesModal";
+import { X, Upload, User, Settings, ShieldAlert, Smile, Image as ImageIcon, Shield } from "lucide-react";
 
 interface SettingsModalProps {
   isOpen: boolean;
@@ -29,7 +30,8 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   const currentServer = servers.find((s) => s.id === activeServerId) || servers[0];
   
   // Tab control
-  const [activeTab, setActiveTab] = useState<"profile" | "server">("profile");
+  const [activeTab, setActiveTab] = useState<"profile" | "server" | "roles">("profile");
+  const [isRolesOpen, setIsRolesOpen] = useState(false);
 
   // Profile Form State
   const [username, setUsername] = useState("");
@@ -188,6 +190,17 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               <Settings size={13} />
               Overview
             </button>
+            <button
+              onClick={() => setActiveTab("roles")}
+              className={`w-full text-left px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 transition-all cursor-pointer ${
+                activeTab === "roles" 
+                  ? "bg-purple-600/20 text-purple-300 border-l-2 border-purple-500 pl-2.5 shadow-[0_0_12px_rgba(168,85,247,0.15)]" 
+                  : "text-white/60 hover:text-white hover:bg-white/5"
+              }`}
+            >
+              <Shield size={13} />
+              Roles
+            </button>
           </div>
 
           <div className="mt-auto p-2 bg-purple-950/20 rounded-xl border border-purple-500/10 flex items-start gap-2">
@@ -203,7 +216,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
           {/* Modal Header */}
           <div className="h-14 px-6 border-b border-white/5 flex items-center justify-between">
             <h2 className="text-sm font-bold text-white uppercase tracking-wider font-display">
-              {activeTab === "profile" ? "Profile Customization" : `${currentServer.name} Configuration`}
+              {activeTab === "profile" ? "Profile Customization" : activeTab === "roles" ? `${currentServer?.name ?? ""} — Roles` : `${currentServer?.name ?? ""} Configuration`}
             </h2>
             <button
               onClick={onClose}
@@ -328,6 +341,8 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   </button>
                 </div>
               </form>
+            ) : activeTab === "roles" ? (
+              <RolesModal isOpen={true} onClose={onClose} serverId={activeServerId} embedded={true} />
             ) : (
               <form onSubmit={handleServerSave} className="flex flex-col gap-5">
                 {/* Server Name */}

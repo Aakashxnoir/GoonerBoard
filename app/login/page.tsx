@@ -13,10 +13,10 @@ export default function LoginPage() {
   const setCurrentUser = useGoonStore((state) => state.setCurrentUser);
 
   const accentColors = {
-    purple: { hex: "#A855F7", dim: "rgba(168,85,247,0.15)", label: "Violet" },
+    purple: { hex: "#A855F7", dim: "rgba(168,85,247,0.15)", label: "Violet"   },
     blue:   { hex: "#3B82F6", dim: "rgba(59,130,246,0.15)",  label: "Sapphire" },
-    green:  { hex: "#22C55E", dim: "rgba(34,197,94,0.15)",   label: "Emerald" },
-    red:    { hex: "#EF4444", dim: "rgba(239,68,68,0.15)",   label: "Crimson" },
+    green:  { hex: "#22C55E", dim: "rgba(34,197,94,0.15)",   label: "Emerald"  },
+    red:    { hex: "#EF4444", dim: "rgba(239,68,68,0.15)",   label: "Crimson"  },
   };
 
   const color = accentColors[accent].hex;
@@ -30,17 +30,22 @@ export default function LoginPage() {
     }
     setError("");
     setLoading(true);
-    setCurrentUser({ username: username.trim(), color });
-    // Use window.location for guaranteed navigation (avoids async router.push issues)
+
+    setCurrentUser({ username: username.trim(), color, isOnboarded: false });
+
+    // Set a lightweight session cookie for the auth proxy
+    document.cookie = "gb_session=1; path=/; SameSite=Lax";
+
     setTimeout(() => {
-      window.location.href = "/app/rizz-hq";
+      window.location.href = "/onboard";
     }, 300);
   };
 
   return (
-    <main className="min-h-screen w-screen flex items-center justify-center p-4 relative overflow-hidden"
-      style={{ background: "var(--bg-base)" }}>
-
+    <main
+      className="min-h-screen w-screen flex items-center justify-center p-4 relative overflow-hidden"
+      style={{ background: "var(--bg-base)" }}
+    >
       {/* ── Animated mesh background ── */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
         <div
@@ -67,11 +72,11 @@ export default function LoginPage() {
             animation: "mesh-drift 30s ease-in-out infinite",
           }}
         />
-        {/* Grid overlay */}
         <div
           className="absolute inset-0 opacity-[0.025]"
           style={{
-            backgroundImage: "linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px)",
+            backgroundImage:
+              "linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px)",
             backgroundSize: "40px 40px",
           }}
         />
@@ -95,7 +100,7 @@ export default function LoginPage() {
         />
 
         <div className="p-8">
-          {/* Logo / Brand */}
+          {/* Logo */}
           <div className="flex items-center gap-3 mb-8">
             <div
               className="w-10 h-10 rounded-xl flex items-center justify-center text-white shrink-0"
@@ -120,7 +125,6 @@ export default function LoginPage() {
             Enter your handle to connect to the network.
           </p>
 
-          {/* Error alert */}
           {error && (
             <div
               className="mb-5 p-3 rounded-xl flex items-center gap-2.5 text-sm"
@@ -160,7 +164,7 @@ export default function LoginPage() {
               />
             </div>
 
-            {/* Accent color picker */}
+            {/* Accent colour */}
             <div className="flex flex-col gap-2">
               <label className="text-xs font-semibold uppercase tracking-widest" style={{ color: "var(--text-secondary)" }}>
                 Accent colour
@@ -178,9 +182,9 @@ export default function LoginPage() {
                       className="flex flex-col items-center gap-1.5 py-2.5 px-2 rounded-xl text-xs font-semibold transition-all duration-200 cursor-pointer"
                       style={{
                         background: isActive ? c.dim : "rgba(255,255,255,0.04)",
-                        border: `1px solid ${isActive ? c.hex + "60" : "rgba(255,255,255,0.06)"}`,
-                        color: isActive ? c.hex : "var(--text-muted)",
-                        boxShadow: isActive ? `0 0 12px ${c.hex}20` : "none",
+                        border:     `1px solid ${isActive ? c.hex + "60" : "rgba(255,255,255,0.06)"}`,
+                        color:      isActive ? c.hex : "var(--text-muted)",
+                        boxShadow:  isActive ? `0 0 12px ${c.hex}20` : "none",
                       }}
                       aria-pressed={isActive}
                       aria-label={`${c.label} accent`}
@@ -205,12 +209,8 @@ export default function LoginPage() {
                   : `linear-gradient(135deg, ${color}, ${color}cc)`,
                 boxShadow: loading ? "none" : `0 0 24px ${color}40, 0 4px 12px rgba(0,0,0,0.3)`,
               }}
-              onMouseEnter={(e) => {
-                if (!loading) (e.currentTarget as HTMLElement).style.transform = "translateY(-1px)";
-              }}
-              onMouseLeave={(e) => {
-                (e.currentTarget as HTMLElement).style.transform = "translateY(0)";
-              }}
+              onMouseEnter={(e) => { if (!loading) (e.currentTarget as HTMLElement).style.transform = "translateY(-1px)"; }}
+              onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.transform = "translateY(0)"; }}
             >
               {loading ? (
                 <span className="flex items-center justify-center gap-2">
@@ -224,13 +224,9 @@ export default function LoginPage() {
           </form>
         </div>
 
-        {/* Footer */}
-        <div
-          className="px-8 pb-6 text-center text-xs"
-          style={{ color: "var(--text-muted)" }}
-        >
+        <div className="px-8 pb-6 text-center text-xs" style={{ color: "var(--text-muted)" }}>
           By connecting you agree to our{" "}
-          <span className="cursor-pointer hover:text-white transition-colors" style={{ color: color }}>
+          <span className="cursor-pointer hover:text-white transition-colors" style={{ color }}>
             Terms of Service
           </span>
         </div>

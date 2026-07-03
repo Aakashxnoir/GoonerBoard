@@ -95,7 +95,7 @@ export default function ServerPage() {
               {textChannels.map((ch) => (
                 <Link
                   key={ch.id}
-                  href={`/app/${serverId}/text/${ch.id}`}
+                  href={`/chat/${serverId}/text/${ch.id}`}
                   className="group flex items-center justify-between p-4 rounded-xl transition-all duration-200"
                   style={{
                     background: "rgba(255,255,255,0.03)",
@@ -148,7 +148,7 @@ export default function ServerPage() {
               {canvasChannels.map((ch) => (
                 <Link
                   key={ch.id}
-                  href={`/app/${serverId}/canvas/${ch.id}`}
+                  href={`/chat/${serverId}/canvas/${ch.id}`}
                   className="group flex items-center justify-between p-4 rounded-xl transition-all duration-200"
                   style={{
                     background: `linear-gradient(135deg, ${accent}08, rgba(255,255,255,0.02))`,
