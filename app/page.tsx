@@ -7,7 +7,7 @@ export default function RootPage() {
   const router = useRouter();
 
   useEffect(() => {
-    router.replace("/app/rizz-hq");
+    router.replace("/login");
   }, [router]);
 
   // Blank black screen while redirect fires

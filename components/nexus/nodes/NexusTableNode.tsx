@@ -74,16 +74,17 @@ export const NexusTableNode: React.FC<NodeProps<CustomNode>> = ({ id, data, sele
         <div className="border border-neutral-900 rounded-none overflow-hidden bg-black">
           {/* Headers */}
           <div
-            className="grid border-b border-neutral-900 bg-[#0a0a0a] divide-x divide-neutral-900"
-            style={{ gridTemplateColumns: `repeat(${colCount}, minmax(80px, 1fr))` }}
+            className="grid border-b divide-x"
+            style={{ gridTemplateColumns: `repeat(${colCount}, minmax(80px, 1fr))`, borderColor: "rgba(255,255,255,0.07)" }}
           >
             {headers.map((header, colIdx) => (
-              <div key={colIdx} className="relative group/head flex items-center p-1.5 min-w-0">
+              <div key={colIdx} className="relative group/head flex items-center p-1.5 min-w-0" style={{ background: "rgba(255,255,255,0.04)" }}>
                 <input
                   type="text"
                   value={header}
                   onChange={(e) => handleHeaderChange(colIdx, e.target.value)}
-                  className="bg-transparent border-none text-[10px] font-bold text-neutral-400 uppercase tracking-widest focus:outline-none focus:ring-1 focus:ring-[#00ff66]/40 rounded-none w-full text-center px-1"
+                  className="bg-transparent border-none text-[10px] font-bold uppercase tracking-widest focus:outline-none w-full text-center px-1"
+                  style={{ color: "var(--text-muted)" }}
                 />
                 {headers.length > 1 && (
                   <button
@@ -111,7 +112,8 @@ export const NexusTableNode: React.FC<NodeProps<CustomNode>> = ({ id, data, sele
                       type="text"
                       value={cell}
                       onChange={(e) => handleCellChange(rowIdx, colIdx, e.target.value)}
-                      className="bg-transparent border-none text-xs text-neutral-300 focus:outline-none focus:bg-neutral-900/30 focus:ring-1 focus:ring-[#00ff66]/40 rounded-none w-full py-1 text-center uppercase font-bold"
+                      className="bg-transparent border-none text-sm focus:outline-none w-full py-1 text-center"
+                      style={{ color: "var(--text-secondary)" }}
                     />
                   </div>
                 ))}
@@ -132,17 +134,39 @@ export const NexusTableNode: React.FC<NodeProps<CustomNode>> = ({ id, data, sele
         <div className="flex gap-2">
           <button
             onClick={addRow}
-            className="flex-1 flex items-center justify-center gap-1.5 py-1.5 px-3 bg-neutral-950 border border-neutral-900 hover:border-[#00ff66] hover:bg-neutral-900/40 rounded-none text-[10px] font-bold text-neutral-400 hover:text-white transition-all cursor-pointer uppercase"
+            className="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-[10px] font-semibold transition-all duration-150 cursor-pointer"
+            style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)", color: "var(--text-muted)" }}
+            aria-label="Add row"
+            onMouseEnter={(e) => {
+              (e.currentTarget as HTMLElement).style.background = "rgba(168,85,247,0.12)";
+              (e.currentTarget as HTMLElement).style.borderColor = "rgba(168,85,247,0.3)";
+              (e.currentTarget as HTMLElement).style.color = "#A855F7";
+            }}
+            onMouseLeave={(e) => {
+              (e.currentTarget as HTMLElement).style.background = "rgba(255,255,255,0.04)";
+              (e.currentTarget as HTMLElement).style.borderColor = "rgba(255,255,255,0.08)";
+              (e.currentTarget as HTMLElement).style.color = "var(--text-muted)";
+            }}
           >
-            <Plus size={11} />
-            Row
+            <Plus size={11} /> Row
           </button>
           <button
             onClick={addColumn}
-            className="flex-1 flex items-center justify-center gap-1.5 py-1.5 px-3 bg-neutral-950 border border-neutral-900 hover:border-[#00ff66] hover:bg-neutral-900/40 rounded-none text-[10px] font-bold text-neutral-400 hover:text-white transition-all cursor-pointer uppercase"
+            className="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-[10px] font-semibold transition-all duration-150 cursor-pointer"
+            style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)", color: "var(--text-muted)" }}
+            aria-label="Add column"
+            onMouseEnter={(e) => {
+              (e.currentTarget as HTMLElement).style.background = "rgba(168,85,247,0.12)";
+              (e.currentTarget as HTMLElement).style.borderColor = "rgba(168,85,247,0.3)";
+              (e.currentTarget as HTMLElement).style.color = "#A855F7";
+            }}
+            onMouseLeave={(e) => {
+              (e.currentTarget as HTMLElement).style.background = "rgba(255,255,255,0.04)";
+              (e.currentTarget as HTMLElement).style.borderColor = "rgba(255,255,255,0.08)";
+              (e.currentTarget as HTMLElement).style.color = "var(--text-muted)";
+            }}
           >
-            <Plus size={11} />
-            Column
+            <Plus size={11} /> Column
           </button>
         </div>
       </div>

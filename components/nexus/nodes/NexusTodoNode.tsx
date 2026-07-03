@@ -66,10 +66,10 @@ export const NexusTodoNode: React.FC<NodeProps<CustomNode>> = ({ id, data, selec
               <span>SYNC STATUS</span>
               <span>{progressPercent}%</span>
             </div>
-            <div className="w-full h-1 bg-neutral-900 rounded-none overflow-hidden border border-neutral-800">
+            <div className="w-full h-1.5 rounded-full overflow-hidden" style={{ background: "rgba(255,255,255,0.07)" }}>
               <div
-                className="h-full bg-[#00ff66] transition-all duration-300"
-                style={{ width: `${progressPercent}%` }}
+                className="h-full rounded-full transition-all duration-500"
+                style={{ width: `${progressPercent}%`, background: "linear-gradient(90deg, #7C3AED, #A855F7)" }}
               />
             </div>
           </div>
@@ -86,17 +86,18 @@ export const NexusTodoNode: React.FC<NodeProps<CustomNode>> = ({ id, data, selec
                 onClick={() => toggleTodo(item.id)}
                 className="flex items-start gap-2.5 text-left flex-1 text-xs text-neutral-300 cursor-pointer"
               >
-                <span className="mt-0.5 text-[#00ff66] shrink-0">
+                <span className="mt-0.5 shrink-0" style={{ color: "#A855F7" }}>
                   {item.completed ? (
-                    <CheckSquare size={14} className="fill-[#00ff66]/10" />
+                    <CheckSquare size={14} style={{ opacity: 1 }} />
                   ) : (
-                    <Square size={14} />
+                    <Square size={14} style={{ opacity: 0.5 }} />
                   )}
                 </span>
                 <span
-                  className={`break-all leading-tight uppercase ${
-                    item.completed ? "line-through text-neutral-600 font-bold" : "text-neutral-200"
+                  className={`break-all leading-tight text-sm ${
+                    item.completed ? "line-through" : ""
                   }`}
+                  style={{ color: item.completed ? "var(--text-muted)" : "var(--text-secondary)" }}
                 >
                   {item.text}
                 </span>
@@ -122,12 +123,26 @@ export const NexusTodoNode: React.FC<NodeProps<CustomNode>> = ({ id, data, selec
             type="text"
             value={newTodoText}
             onChange={(e) => setNewTodoText(e.target.value)}
-            className="flex-1 bg-neutral-950 border border-neutral-900 rounded-none px-2 py-1.5 text-xs text-neutral-200 placeholder-neutral-700 focus:outline-none focus:border-[#00ff66] transition-colors uppercase"
-            placeholder="ADD NEW TASK..."
+            className="flex-1 px-3 py-1.5 text-sm rounded-xl focus:outline-none transition-all duration-150"
+            style={{
+              background:   "rgba(255,255,255,0.06)",
+              border:       "1px solid rgba(255,255,255,0.09)",
+              color:        "var(--text-primary)",
+              boxShadow:    newTodoText ? "0 0 0 2px rgba(168,85,247,0.25)" : "none",
+            }}
+            placeholder="Add a new task..."
           />
           <button
             type="submit"
-            className="p-1.5 bg-neutral-950 hover:bg-[#00ff66] text-neutral-500 hover:text-black border border-neutral-900 hover:border-[#00ff66] rounded-none transition-all cursor-pointer flex items-center justify-center"
+            className="p-2 rounded-xl transition-all duration-150 cursor-pointer flex items-center justify-center"
+            style={{ background: "rgba(168,85,247,0.15)", border: "1px solid rgba(168,85,247,0.3)", color: "#A855F7" }}
+            aria-label="Add task"
+            onMouseEnter={(e) => {
+              (e.currentTarget as HTMLElement).style.background = "rgba(168,85,247,0.25)";
+            }}
+            onMouseLeave={(e) => {
+              (e.currentTarget as HTMLElement).style.background = "rgba(168,85,247,0.15)";
+            }}
           >
             <Plus size={12} />
           </button>

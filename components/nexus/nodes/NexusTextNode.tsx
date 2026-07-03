@@ -34,9 +34,11 @@ export const NexusTextNode: React.FC<NodeProps<CustomNode>> = ({ id, data, selec
       <textarea
         value={text}
         onChange={handleTextChange}
-        className="w-full min-h-[110px] bg-transparent border-none text-neutral-300 text-xs resize-y focus:outline-none focus:ring-0 placeholder-neutral-700 font-mono leading-relaxed uppercase rounded-none"
-        placeholder="ENTER DATA STREAM CONTENT..."
+        className="w-full min-h-[110px] bg-transparent border-none text-sm resize-y focus:outline-none focus:ring-0 leading-relaxed rounded-none"
+        style={{ color: "var(--text-secondary)" }}
+        placeholder="Type your notes here..."
       />
+
     </NexusNodeWrapper>
   );
 };

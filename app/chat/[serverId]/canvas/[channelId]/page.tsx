@@ -17,15 +17,25 @@ export default function CanvasChannelPage() {
     id: channelId, name: "moodboard", serverId, type: "canvas" as const, description: "",
   };
 
-  const color = "#00ff66";
+  const SERVER_ACCENTS: Record<string, string> = {
+    "rizz-hq":   "#EF4444",
+    "sigma-lab": "#22C55E",
+    "the-void":  "#A855F7",
+    "my-space":  "#F59E0B",
+  };
+  const color = SERVER_ACCENTS[serverId] ?? "#A855F7";
 
   return (
     <LiveblocksRoomProvider id={channelId}>
-      <div className="flex-1 flex flex-col h-full bg-[#000000] overflow-hidden">
+      <div className="flex-1 flex flex-col h-full overflow-hidden" style={{ background: "var(--bg-base)" }}>
         {/* Sub-header for canvas-specific info */}
         <div
-          className="h-9 border-b border-neutral-900/60 px-4 flex items-center gap-3 shrink-0 bg-[#020202]"
-          style={{ borderBottomColor: `${color}20` }}
+          className="h-9 px-4 flex items-center gap-3 shrink-0"
+          style={{
+            borderBottom:   "1px solid rgba(255,255,255,0.05)",
+            background:     "rgba(11,13,21,0.8)",
+            backdropFilter: "blur(12px)",
+          }}
         >
           <div className="flex items-center gap-1.5">
             <div className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ backgroundColor: color }} />
@@ -33,12 +43,12 @@ export default function CanvasChannelPage() {
               Live Canvas
             </span>
           </div>
-          <div className="text-neutral-800">|</div>
-          <span className="text-[9px] text-neutral-700 font-medium">
+          <div style={{ color: "rgba(255,255,255,0.1)" }}>|</div>
+          <span className="text-[9px] font-medium" style={{ color: "var(--text-muted)" }}>
             {currentChannel.description || "Spatial moodboard workspace"}
           </span>
-          <div className="ml-auto flex items-center gap-2 text-[9px] text-neutral-700 font-bold uppercase tracking-widest">
-            <LayoutTemplate size={9} />
+          <div className="ml-auto flex items-center gap-2 text-[9px] font-semibold" style={{ color: "var(--text-muted)" }}>
+            <LayoutTemplate size={9} style={{ color }} />
             {channelId}
           </div>
         </div>

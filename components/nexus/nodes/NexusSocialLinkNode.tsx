@@ -47,22 +47,28 @@ export const NexusSocialLinkNode: React.FC<NodeProps<CustomNode>> = ({ id, data,
       <div className="flex flex-col gap-3 font-mono">
         {!loaded ? (
           <form onSubmit={handleUnfurl} className="flex flex-col gap-2">
-            <label className="text-[9px] text-neutral-500 font-bold uppercase tracking-wider">
-              INPUT INSTANCE URL
+            <label className="text-[9px] font-semibold uppercase tracking-wider" style={{ color: "var(--text-muted)" }}>
+              Paste a URL
             </label>
             <div className="flex gap-2">
               <input
                 type="text"
                 value={url}
                 onChange={(e) => updateNodeData(id, { url: e.target.value })}
-                className="flex-1 bg-neutral-950 border border-neutral-900 rounded-none px-2 py-1.5 text-xs text-neutral-200 placeholder-neutral-700 focus:outline-none focus:border-[#00ff66] transition-colors uppercase"
+                className="flex-1 px-3 py-1.5 text-sm rounded-xl focus:outline-none transition-all"
+                style={{
+                  background: "rgba(255,255,255,0.06)",
+                  border:     url ? "1px solid rgba(168,85,247,0.4)" : "1px solid rgba(255,255,255,0.09)",
+                  color:      "var(--text-primary)",
+                }}
                 placeholder="https://..."
               />
               <button
                 type="submit"
-                className="px-3 bg-neutral-950 hover:bg-[#00ff66] text-neutral-400 hover:text-black border border-neutral-900 hover:border-[#00ff66] rounded-none text-[10px] font-bold uppercase transition-all cursor-pointer"
+                className="px-3 text-[10px] font-bold rounded-xl transition-all cursor-pointer"
+                style={{ background: "rgba(168,85,247,0.15)", border: "1px solid rgba(168,85,247,0.3)", color: "#A855F7" }}
               >
-                UNFURL
+                Unfurl
               </button>
             </div>
           </form>
